@@ -19,11 +19,11 @@
 
 ## 安装
 
-把下面这段话整段复制给你的 Agent（Claude Code / Cursor / Codex / Gemini CLI / WorkBuddy 等均可），并把仓库地址换成实际地址：
+把下面这段话整段复制给你的 Agent（Claude Code / Cursor / Codex / Gemini CLI / WorkBuddy 等均可），地址已填好，直接复制即可：
 
 ```
 请帮我从 GitHub 安装一个技能（标准 Agent Skills 格式，米家智能管家 MiBuddy），仓库地址：
-https://github.com/你的用户名/mijia-mibuddy.git
+https://github.com/Michael1120-4456/mijia-mibuddy.git
 
 1. 判断你自己的技能目录，把仓库克隆到该目录下的 mijia-mibuddy/ 子目录。
    不确定就用用户级通用目录 ~/.agents/skills/mijia-mibuddy/（多数 Agent 都读这里）。
