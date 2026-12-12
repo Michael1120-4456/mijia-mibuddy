@@ -51,3 +51,9 @@ https://github.com/Michael1120-4456/mijia-mibuddy.git
 本項目基於 [mivibe / xgg-core](https://github.com/zzx-mijia-app-cli)，採用 **GPL-3.0-or-later** 許可證。詳見 [LICENSE](LICENSE) 與 [THIRD_PARTY.md](THIRD_PARTY.md)。按許可證要求，請保留上游署名與許可聲明。
 
 上游倉庫中的營銷資產目錄未納入本發佈包；包內僅保留程序本體運行所需的源文件與第三方依賴。
+
+## 完整文檔
+
+- [安裝提示詞](docs/安裝提示詞.md) — 整段複製給 Agent 即可自動安裝，跨 15 個主流 Agent 通用
+- [建倉庫步驟](docs/建倉庫步驟.md) — 從零建立 GitHub 倉庫並推送的完整流程
+- [安裝驗證報告](docs/安裝驗證報告.md) — 從遠端全新 clone 的端到端實測結果，含啟動器邊界坑與發布檢查清單
