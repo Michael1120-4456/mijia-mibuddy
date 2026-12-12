@@ -48,6 +48,6 @@ https://github.com/你的用户名/mijia-mibuddy.git
 
 ## 许可证
 
-本项目基于 [mivibe / xgg-core](https://github.com/zzx-mijia-app-cli)，采用 **GPL-3.0-or-later** 许可证。详见 [LICENSE](vendor/LICENSE) 与 [THIRD_PARTY.md](vendor/THIRD_PARTY.md)。按许可证要求，请保留上游署名与许可声明。
+本项目基于 [mivibe / xgg-core](https://github.com/zzx-mijia-app-cli)，采用 **GPL-3.0-or-later** 许可证。详见 [LICENSE](LICENSE) 与 [THIRD_PARTY.md](THIRD_PARTY.md)。按许可证要求，请保留上游署名与许可声明。
 
 本项目不包含任何第三方客服二维码、logo 或营销引流内容。
