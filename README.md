@@ -46,6 +46,14 @@ https://github.com/Michael1120-4456/mijia-mibuddy.git
 
 支持標準 SKILL.md 格式的 Agent 均可安裝，包括但不限於：Claude Code、Codex CLI、Cursor、Gemini CLI、GitHub Copilot、Windsurf、Antigravity、Cline、Roo Code、OpenCode、Amp、Zed、CodeBuddy、WorkBuddy。多數 Agent 讀通用目錄 `~/.agents/skills/`；裝完通常需要重啓或刷新。
 
+## 支持
+
+若這個技能對你有幫助，可**自願**支持後續維護（非強制、不影響任何功能，也不換取任何專屬權益）：
+
+- 愛發電：https://afdian.net/a/994456
+
+本項目以 GPL-3.0-or-later 授權，原始碼完全開放。支持款項僅用於維護與更新，不綁定功能、更新或優先支援。詳細合規說明見 [支持與合規說明](docs/支持與合規說明.md)。
+
 ## 許可證
 
 本項目基於 [mivibe / xgg-core](https://github.com/zzx-mijia-app-cli)，採用 **GPL-3.0-or-later** 許可證。詳見 [LICENSE](LICENSE) 與 [THIRD_PARTY.md](THIRD_PARTY.md)。按許可證要求，請保留上游署名與許可聲明。
