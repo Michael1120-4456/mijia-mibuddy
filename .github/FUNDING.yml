@@ -1,5 +1,6 @@
 # GitHub Sponsors 資助按鈕設定
 # 愛發電不在 GitHub 官方平台清單，用 custom；含冒號的網址加引號。
-# Ko-fi 待收款設定完成（頁面審核通過、PayPal 連接成功）後再加入。
+# ko_fi 用官方欄位，GitHub 會自動生成 https://ko-fi.com/<username>。
+ko_fi: tzl8693
 custom:
   - "https://afdian.net/a/994456"
