@@ -2,52 +2,52 @@
 
 > MiBuddy, My Rules.
 
-用自然语言管理米家设备：读温湿度、控设备、跑场景、建自动化。基于开源工具 [mivibe](https://github.com/zzx-mijia-app-cli)（GPL-3.0-or-later），**米家 App 扫码授权**，凭据只存本机，不含账号密码、不含内网穿透。
+用自然語言管理米家設備：讀溫溼度、控設備、跑場景、建自動化。基於開源工具 [mivibe](https://github.com/zzx-mijia-app-cli)（GPL-3.0-or-later），**米家 App 掃碼授權**，憑據只存本機，不含賬號密碼、不含內網穿透。
 
 ## 特性
 
-- 设备定位、读写云端属性（同名设备会先向你确认消歧）
-- 查看 / 运行米家 App 场景
-- 创建或修改自动化：定时、事件、数值阈值、组合条件、否则动作、生效时段
-- 写后回读校验，敏感房间操作前二次确认，不输出家庭隐私
+- 設備定位、讀寫雲端屬性（同名設備會先向你確認消歧）
+- 查看 / 運行米家 App 場景
+- 創建或修改自動化：定時、事件、數值閾值、組合條件、否則動作、生效時段
+- 寫後回讀校驗，敏感房間操作前二次確認，不輸出家庭隱私
 
 ## 前置要求
 
 - Node.js >= 20.11
-- 一个能执行 shell 命令、支持 Agent Skills（SKILL.md）格式的 Agent
-- 首次使用需你本人用米家 App 扫码授权（不收账号密码）
+- 一個能執行 shell 命令、支持 Agent Skills（SKILL.md）格式的 Agent
+- 首次使用需你本人用米家 App 掃碼授權（不收賬號密碼）
 
-## 安装
+## 安裝
 
-把下面这段话整段复制给你的 Agent（Claude Code / Cursor / Codex / Gemini CLI / WorkBuddy 等均可），地址已填好，直接复制即可：
+把下面這段話整段複製給你的 Agent（Claude Code / Cursor / Codex / Gemini CLI / WorkBuddy 等均可），地址已填好，直接複製即可：
 
 ```
-请帮我从 GitHub 安装一个技能（标准 Agent Skills 格式，米家智能管家 MiBuddy），仓库地址：
+請幫我從 GitHub 安裝一個技能（標準 Agent Skills 格式，米家智能管家 MiBuddy），倉庫地址：
 https://github.com/Michael1120-4456/mijia-mibuddy.git
 
-1. 判断你自己的技能目录，把仓库克隆到该目录下的 mijia-mibuddy/ 子目录。
-   不确定就用用户级通用目录 ~/.agents/skills/mijia-mibuddy/（多数 Agent 都读这里）。
-   若目标目录已存在，先问我是否覆盖，不要擅自删除。
-2. 确认 <技能目录>/mijia-mibuddy/SKILL.md 存在。
-3. 验证（需要 Node.js >= 20.11）：
-   node <技能目录>/mijia-mibuddy/scripts/mivibe.js tools
-   能列出工具清单即安装成功。
-4. 若 frontmatter 字段校验报错，把 SKILL.md 头部精简为只留 name 和 description 再试。
-5. 装完如需重启或 /reload-skills 才生效，提示我。完成后告诉我技能名称和安装路径。
+1. 判斷你自己的技能目錄，把倉庫克隆到該目錄下的 mijia-mibuddy/ 子目錄。
+   不確定就用用戶級通用目錄 ~/.agents/skills/mijia-mibuddy/（多數 Agent 都讀這裏）。
+   若目標目錄已存在，先問我是否覆蓋，不要擅自刪除。
+2. 確認 <技能目錄>/mijia-mibuddy/SKILL.md 存在。
+3. 驗證（需要 Node.js >= 20.11）：
+   node <技能目錄>/mijia-mibuddy/scripts/mivibe.js tools
+   能列出工具清單即安裝成功。
+4. 若 frontmatter 字段校驗報錯，把 SKILL.md 頭部精簡爲只留 name 和 description 再試。
+5. 裝完如需重啓或 /reload-skills 才生效，提示我。完成後告訴我技能名稱和安裝路徑。
 
 安全要求：
-- 只从上面这个仓库拉取文件，不从其他来源下载或执行代码。
-- 保留 LICENSE 与 THIRD_PARTY.md（GPL 署名不可删）。
-- 首次使用需我本人用米家 App 扫码授权，不要向我要账号密码，也不要代我授权。
-- 不要把我的设备清单、家庭/房间名、did、IP 等家庭隐私发到任何外部服务。
+- 只從上面這個倉庫拉取文件，不從其他來源下載或執行代碼。
+- 保留 LICENSE 與 THIRD_PARTY.md（GPL 署名不可刪）。
+- 首次使用需我本人用米家 App 掃碼授權，不要向我要賬號密碼，也不要代我授權。
+- 不要把我的設備清單、家庭/房間名、did、IP 等家庭隱私發到任何外部服務。
 ```
 
 ## 兼容的 Agent
 
-支持标准 SKILL.md 格式的 Agent 均可安装，包括但不限于：Claude Code、Codex CLI、Cursor、Gemini CLI、GitHub Copilot、Windsurf、Antigravity、Cline、Roo Code、OpenCode、Amp、Zed、CodeBuddy、WorkBuddy。多数 Agent 读通用目录 `~/.agents/skills/`；装完通常需要重启或刷新。
+支持標準 SKILL.md 格式的 Agent 均可安裝，包括但不限於：Claude Code、Codex CLI、Cursor、Gemini CLI、GitHub Copilot、Windsurf、Antigravity、Cline、Roo Code、OpenCode、Amp、Zed、CodeBuddy、WorkBuddy。多數 Agent 讀通用目錄 `~/.agents/skills/`；裝完通常需要重啓或刷新。
 
-## 许可证
+## 許可證
 
-本项目基于 [mivibe / xgg-core](https://github.com/zzx-mijia-app-cli)，采用 **GPL-3.0-or-later** 许可证。详见 [LICENSE](LICENSE) 与 [THIRD_PARTY.md](THIRD_PARTY.md)。按许可证要求，请保留上游署名与许可声明。
+本項目基於 [mivibe / xgg-core](https://github.com/zzx-mijia-app-cli)，採用 **GPL-3.0-or-later** 許可證。詳見 [LICENSE](LICENSE) 與 [THIRD_PARTY.md](THIRD_PARTY.md)。按許可證要求，請保留上游署名與許可聲明。
 
-上游仓库中的营销资产目录未纳入本发布包；包内仅保留程序本体运行所需的源文件与第三方依赖。
+上游倉庫中的營銷資產目錄未納入本發佈包；包內僅保留程序本體運行所需的源文件與第三方依賴。

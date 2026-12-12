@@ -5,10 +5,10 @@ displayName: MiBuddy 米家智能管家
 display_name: 米家智能管家
 display_name_zh: 米家智能管家
 display_name_en: MiBuddy Smart Home
-description: 通过技能包内置的 mivibe 工具，在米家 App 扫码授权后，用自然语言管理米家设备、读写云端属性、查看与运行米家 App 场景、创建或修改米家自动化（定时、事件、数值阈值、组合条件、否则动作、生效时段）。当用户提出“控制或查询米家设备、修改设备属性、查看或运行米家场景、创建米家自动化”类需求时使用本技能。不处理极客版中枢规则与内网穿透。
-description_zh: 内置开源工具 mivibe，米家 App 扫码授权后，用中文对话控制全屋设备、读温湿度、运行场景、创建定时与条件自动化。凭据只存本机，不带账号密码，不含内网穿透。
+description: 通過技能包內置的 mivibe 工具，在米家 App 掃碼授權後，用自然語言管理米家設備、讀寫雲端屬性、查看與運行米家 App 場景、創建或修改米家自動化（定時、事件、數值閾值、組合條件、否則動作、生效時段）。當用戶提出“控制或查詢米家設備、修改設備屬性、查看或運行米家場景、創建米家自動化”類需求時使用本技能。不處理極客版中樞規則與內網穿透。
+description_zh: 內置開源工具 mivibe，米家 App 掃碼授權後，用中文對話控制全屋設備、讀溫溼度、運行場景、創建定時與條件自動化。憑據只存本機，不帶賬號密碼，不含內網穿透。
 description_en: Bundles the open-source mivibe tool. After a one-time QR login with the Mi Home app, control devices, read sensors, run scenes and create automations in natural language. Credentials stay on device; no account password, no tunneling.
-summary: 内置开源工具 mivibe，米家 App 扫码授权后用中文对话控制全屋设备、读温湿度、运行场景、创建定时与条件自动化。凭据只存本机，不带账号密码，不含内网穿透。
+summary: 內置開源工具 mivibe，米家 App 掃碼授權後用中文對話控制全屋設備、讀溫溼度、運行場景、創建定時與條件自動化。憑據只存本機，不帶賬號密碼，不含內網穿透。
 version: 1.0.0
 license: GPL-3.0-or-later
 author: MiBuddy
@@ -17,70 +17,70 @@ agent_created: true
 
 # 米家智能管家（MiBuddy）
 
-## 概览
+## 概覽
 
-把自然语言需求翻译成对技能包内置 mivibe CLI 的调用，完成米家设备控制、属性读写、场景运行与自动化创建。所有操作走米家云端，需要用户本人用米家 App 扫码授权一次；会话凭据只存本机。
+把自然語言需求翻譯成對技能包內置 mivibe CLI 的調用，完成米家設備控制、屬性讀寫、場景運行與自動化創建。所有操作走米家雲端，需要用戶本人用米家 App 掃碼授權一次；會話憑據只存本機。
 
-## 环境与前提
+## 環境與前提
 
-- 本技能自带程序本体：启动器 `scripts/mivibe.js`、CLI `vendor/bin/mivibe.js`、依赖 `vendor/node_modules/`。**无需克隆仓库、无需 npm ci**。
-- 需要 Node.js >= 20.11（建议 22+）。若 `node` 不可用，先引导用户安装 Node.js。
-- 定位技能目录：本 SKILL.md 所在的文件夹（安装后由运行时给出绝对路径，记作 `SKILL_DIR`）。下文所有命令用 `node "<SKILL_DIR>/scripts/mivibe.js" <子命令>` 执行；启动器会自动定位同包内的 CLI，与当前工作目录无关。
-- 登录状态：`node "<SKILL_DIR>/scripts/mivibe.js" status`。若提示未授权，停止操作并引导用户本人执行 `login`，把返回的二维码图片或本机预览链接交给用户，用手机米家 App 扫码确认。**绝不代替用户完成授权，不索取账号密码。**
+- 本技能自帶程序本體：啓動器 `scripts/mivibe.js`、CLI `vendor/bin/mivibe.js`、依賴 `vendor/node_modules/`。**無需克隆倉庫、無需 npm ci**。
+- 需要 Node.js >= 20.11（建議 22+）。若 `node` 不可用，先引導用戶安裝 Node.js。
+- 定位技能目錄：本 SKILL.md 所在的文件夾（安裝後由運行時給出絕對路徑，記作 `SKILL_DIR`）。下文所有命令用 `node "<SKILL_DIR>/scripts/mivibe.js" <子命令>` 執行；啓動器會自動定位同包內的 CLI，與當前工作目錄無關。
+- 登錄狀態：`node "<SKILL_DIR>/scripts/mivibe.js" status`。若提示未授權，停止操作並引導用戶本人執行 `login`，把返回的二維碼圖片或本機預覽鏈接交給用戶，用手機米家 App 掃碼確認。**絕不代替用戶完成授權，不索取賬號密碼。**
 
-## 调用约定
+## 調用約定
 
-- `node "<SKILL_DIR>/scripts/mivibe.js" tools` 列出全部工具；`tools <名称>` 查看该工具的 JSON Schema。参数不确定时先查 schema，不要凭记忆猜工具名或字段。
-- `node "<SKILL_DIR>/scripts/mivibe.js" call <名称> '<JSON>'` 执行工具；JSON 较长或含引号时用 `call <名称> -` 从标准输入传入。
-- 优先解析返回的 JSON，不要依赖给人看的表格输出。工具名中的点号是层级分隔，如 `device.list`、`automation.create`。
+- `node "<SKILL_DIR>/scripts/mivibe.js" tools` 列出全部工具；`tools <名稱>` 查看該工具的 JSON Schema。參數不確定時先查 schema，不要憑記憶猜工具名或字段。
+- `node "<SKILL_DIR>/scripts/mivibe.js" call <名稱> '<JSON>'` 執行工具；JSON 較長或含引號時用 `call <名稱> -` 從標準輸入傳入。
+- 優先解析返回的 JSON，不要依賴給人看的表格輸出。工具名中的點號是層級分隔，如 `device.list`、`automation.create`。
 
-## 工作流决策
+## 工作流決策
 
-| 用户意图 | 工具链 |
+| 用戶意圖 | 工具鏈 |
 | --- | --- |
 | 列出家庭 | `home.list` |
-| 找设备 | `device.list`（按家庭、房间定位） |
-| 读设备能力与属性编号 | `device.spec` |
-| 读属性或状态 | `device.get` |
-| 改属性、开关设备 | `device.set` |
-| 触发设备动作 | `device.action` |
-| 设备改名 | `device.rename` |
-| 列出场景 | `scene.list` |
-| 读取场景/自动化规则 | `scene.get` |
-| 运行手动场景 | `scene.run` |
-| 创建手动场景 | `scene.cards` → `scene.create` |
-| 创建自动化 | `scene.cards` → `automation.create` |
+| 找設備 | `device.list`（按家庭、房間定位） |
+| 讀設備能力與屬性編號 | `device.spec` |
+| 讀屬性或狀態 | `device.get` |
+| 改屬性、開關設備 | `device.set` |
+| 觸發設備動作 | `device.action` |
+| 設備改名 | `device.rename` |
+| 列出場景 | `scene.list` |
+| 讀取場景/自動化規則 | `scene.get` |
+| 運行手動場景 | `scene.run` |
+| 創建手動場景 | `scene.cards` → `scene.create` |
+| 創建自動化 | `scene.cards` → `automation.create` |
 
-## 设备控制流程
+## 設備控制流程
 
-1. **定位**：用 `home.list`、`device.list` 找到目标家庭、房间和设备。用户只说“客厅的灯”时，先列出候选，按房间消除歧义。
-2. **查能力**：用 `device.spec` 读取该设备支持的服务、属性、动作编号、取值范围和权限，**不要凭型号猜属性名或编号**。
-3. **读写**：读用 `device.get`，写用 `device.set`，触发动作用 `device.action`，改名用 `device.rename`。参数以 `tools <名称>` 的 schema 为准。
-4. **回读确认**：写操作真实作用于物理设备，写完回读一次，把旧值到新值如实报告给用户。
+1. **定位**：用 `home.list`、`device.list` 找到目標家庭、房間和設備。用戶只說“客廳的燈”時，先列出候選，按房間消除歧義。
+2. **查能力**：用 `device.spec` 讀取該設備支持的服務、屬性、動作編號、取值範圍和權限，**不要憑型號猜屬性名或編號**。
+3. **讀寫**：讀用 `device.get`，寫用 `device.set`，觸發動作用 `device.action`，改名用 `device.rename`。參數以 `tools <名稱>` 的 schema 爲準。
+4. **回讀確認**：寫操作真實作用於物理設備，寫完回讀一次，把舊值到新值如實報告給用戶。
 
-**歧义处理**：发现同名设备（多盏灯、多个插座）时，把候选清单呈现给用户选择，绝不替用户猜一个去操作。
+**歧義處理**：發現同名設備（多盞燈、多個插座）時，把候選清單呈現給用戶選擇，絕不替用戶猜一個去操作。
 
-**副作用确认**：涉及卧室、夜灯、孩子房间、深夜时段的操作，动手前先确认一次。不要为验证成功反复开关设备。
+**副作用確認**：涉及臥室、夜燈、孩子房間、深夜時段的操作，動手前先確認一次。不要爲驗證成功反覆開關設備。
 
-## 场景与自动化流程
+## 場景與自動化流程
 
-1. **查卡片**：用 `scene.cards` 读取目标设备支持的动作卡片、触发卡片和状态条件卡片，取真实的 `did` 与 `cardId`。
-2. **创建/运行**：手动场景用 `scene.create`，运行用 `scene.run`；自动化用 `automation.create`，支持定时、事件、数值阈值、组合条件、否则动作与生效时段。
-3. **示例映射**：“每天晚上十点关闭书房风扇” → 按房间定位风扇 → `scene.cards` 取关闭动作 → `automation.create`，定时触发参数形如 `{"type":"daily","at":"22:00"}`。
-4. **回读确认**：创建后读回规则或场景，避免写入结果未知导致重复创建。
+1. **查卡片**：用 `scene.cards` 讀取目標設備支持的動作卡片、觸發卡片和狀態條件卡片，取真實的 `did` 與 `cardId`。
+2. **創建/運行**：手動場景用 `scene.create`，運行用 `scene.run`；自動化用 `automation.create`，支持定時、事件、數值閾值、組合條件、否則動作與生效時段。
+3. **示例映射**：“每天晚上十點關閉書房風扇” → 按房間定位風扇 → `scene.cards` 取關閉動作 → `automation.create`，定時觸發參數形如 `{"type":"daily","at":"22:00"}`。
+4. **回讀確認**：創建後讀回規則或場景，避免寫入結果未知導致重複創建。
 
-## 边界与安全红线
+## 邊界與安全紅線
 
-- 设备清单、家庭或房间名、`did`、型号、IP 属于家庭隐私，不输出到对话，更不上传外部服务。描述时用“客厅的灯”这类说法即可。
-- 授权必须由用户本人扫码完成，本技能不代劳、不碰账号密码。
-- 极客版中枢规则、内网穿透不在本技能范围；用户提出时说明当前技能不覆盖，不要尝试。
-- 写入结果不明的回执，先读取场景、规则或设备状态再决定，避免重复写入。
-- 自动化是真实生效的规则，创建前确认触发条件与动作，创建后回读。
+- 設備清單、家庭或房間名、`did`、型號、IP 屬於家庭隱私，不輸出到對話，更不上傳外部服務。描述時用“客廳的燈”這類說法即可。
+- 授權必須由用戶本人掃碼完成，本技能不代勞、不碰賬號密碼。
+- 極客版中樞規則、內網穿透不在本技能範圍；用戶提出時說明當前技能不覆蓋，不要嘗試。
+- 寫入結果不明的回執，先讀取場景、規則或設備狀態再決定，避免重複寫入。
+- 自動化是真實生效的規則，創建前確認觸發條件與動作，創建後回讀。
 
-## 来源与许可
+## 來源與許可
 
-程序本体来自开源项目 `ZZX-Cui/zzx-mijia-app-cli`（mivibe，GPL-3.0-or-later），底层协议来自 `@eyaeya/xgg-core`（GPL-3.0-or-later）。完整许可证见 `vendor/LICENSE`，第三方依赖与致谢见 `vendor/THIRD_PARTY.md`。本技能为非官方逆向工具，仅用于用户自有设备；小米接口变更可能导致失效。
+程序本體來自開源項目 `ZZX-Cui/zzx-mijia-app-cli`（mivibe，GPL-3.0-or-later），底層協議來自 `@eyaeya/xgg-core`（GPL-3.0-or-later）。完整許可證見 `vendor/LICENSE`，第三方依賴與致謝見 `vendor/THIRD_PARTY.md`。本技能爲非官方逆向工具，僅用於用戶自有設備；小米接口變更可能導致失效。
 
-## 参考
+## 參考
 
-- `references/tools.md`：可用工具清单、参数要点与示例。
+- `references/tools.md`：可用工具清單、參數要點與示例。
