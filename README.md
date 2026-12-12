@@ -57,3 +57,4 @@ https://github.com/Michael1120-4456/mijia-mibuddy.git
 - [安裝提示詞](docs/安裝提示詞.md) — 整段複製給 Agent 即可自動安裝，跨 15 個主流 Agent 通用
 - [建倉庫步驟](docs/建倉庫步驟.md) — 從零建立 GitHub 倉庫並推送的完整流程
 - [安裝驗證報告](docs/安裝驗證報告.md) — 從遠端全新 clone 的端到端實測結果，含啟動器邊界坑與發布檢查清單
+- [支持與合規說明](docs/支持與合規說明.md) — 打賞渠道的合規邊界、GitHub 與 GPL 規定、業界現況與設定方式
