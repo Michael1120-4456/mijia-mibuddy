@@ -50,7 +50,7 @@ https://github.com/Michael1120-4456/mijia-mibuddy.git
 
 若這個技能對你有幫助，可**自願**支持後續維護（非強制、不影響任何功能，也不換取任何專屬權益）：
 
-- 愛發電：https://afdian.net/a/994456
+- 愛發電：https://afdian.com/a/tzl8693
 - Ko-fi：https://ko-fi.com/tzl8693
 
 本項目以 GPL-3.0-or-later 授權，原始碼完全開放。支持款項僅用於維護與更新，不綁定功能、更新或優先支援。詳細合規說明見 [支持與合規說明](docs/支持與合規說明.md)。
