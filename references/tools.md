@@ -43,7 +43,7 @@
 
 ## 極客版中樞規則（本地中樞）  <!-- 2026-12-13 新增 -->
 
-極客版規則跑在用戶自己的中樞網關上，可做本地自動化與高級場景（如無感回家）。四個工具都需要 `homeId` 與 `gatewayDid`（中樞網關的 `did`，用 `device.list` 取得，工具會校驗它是在線中樞，不可手寫猜測）。連接由米家雲端自動取得中樞配對碼、加密握手，**不需用戶手動輸入極客版登錄碼，也不經第三方、不需內網穿透**。
+極客版規則跑在用戶自己的中樞網關上，可做本地自動化與高級場景（如無感回家）。五個工具都需要 `homeId` 與 `gatewayDid`（中樞網關的 `did`，用 `device.list` 取得，工具會校驗它是在線中樞，不可手寫猜測）。連接由米家雲端自動取得中樞配對碼、加密握手，**不需用戶手動輸入極客版登錄碼，也不經第三方、不需內網穿透**。
 
 - `geek.list` — 必填 `homeId`、`gatewayDid`。列出該家庭配對中樞上的規則，返回 `ruleId`、`name`、`enabled`。
 - `geek.get` — 必填 `homeId`、`gatewayDid`、`ruleId`（英數字 1–64）。讀取規則的完整節點圖（`nodes`）與配置（`cfg`），可作為建立新規則的節點模板。
@@ -53,6 +53,10 @@
 - `geek.graph.create` — 必填 `homeId`、`gatewayDid`、`graph`。建立原生中樞節點圖（適合多觸發/條件/變數的複雜規則）。
   - `graph`: `{id（英數字 1–64，須全新）, cfg（物件）, nodes（1–512 項，物件）}`。
   - **先 `geek.get` 讀一條現有同類規則學節點結構**，再拼 `graph`；工具會做嚴格 schema 校驗、lint 與圖驗證，不可用凭空構造的 node 碰運氣。
+- `geek.delete` — 必填 `homeId`、`gatewayDid`、`ruleId`（英數字 1–64）。刪除中樞上的一條極客版規則。
+  - 刪除前先 `geek.list` 或 `geek.get` 確認 `ruleId`；工具內部會先確認規則存在，呼叫 `/api/deleteGraph` 後再回讀確認已刪，返回 `{"ruleId","status":"deleted","confirmed":true}`。
+  - 網關會級聯清理該規則的局部變量作用域（`R<ruleId>`）；若規則不存在返回 `NOT_FOUND`，刪除後仍在返回 `NOT_CONFIRMED`（此時先 `geek.list` 檢查，不要重複刪除）。
+  - 免碼：與其他 geek 工具一樣，由米家雲端自動取配對碼完成握手，不需用戶手動輸入登錄碼。
 
 ## 常見映射示例
 

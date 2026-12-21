@@ -9,13 +9,13 @@ description: 通過技能包內置的 mivibe 工具，在米家 App 掃碼授權
 description_zh: 內置開源工具 mivibe，米家 App 掃碼授權後，用中文對話控制全屋設備、讀溫溼度、運行場景、創建定時與條件自動化，並可讀寫中樞極客版規則。憑據只存本機，不帶賬號密碼，不含內網穿透。
 description_en: Bundles the open-source mivibe tool. After a one-time QR login with the Mi Home app, control devices, read sensors, run scenes, create automations and manage Central Hub (Geek) rules in natural language. Credentials stay on device; no account password, no tunneling.
 summary: 內置開源工具 mivibe，米家 App 掃碼授權後用中文對話控制全屋設備、讀溫溼度、運行場景、創建定時與條件自動化，並可讀寫中樞極客版規則。憑據只存本機，不帶賬號密碼，不含內網穿透。
-version: 2.1.0
+version: 2.2.0
 license: GPL-3.0-or-later
 author: MiBuddy
 agent_created: true
 ---
 
-<!-- v2.1.0 / 2026-12-13：納入極客版中樞規則 geek.*（v1.0.0 不含此功能）；內網穿透仍不涵蓋。 -->
+<!-- v2.2.0 / 2026-12-22：新增 geek.delete（極客版規則刪除，前後回讀確認+級聯清理）；v2.1.0 已納入 geek.list/get/create/graph.create；內網穿透仍不涵蓋。 -->
 
 # 米家智能管家（MiBuddy）
 
@@ -57,6 +57,7 @@ agent_created: true
 | 讀取某條極客版規則 | `geek.get` |
 | 建每日定時中樞規則 | `device.spec` → `geek.create` |
 | 建自訂中樞規則圖（如無感回家） | `geek.get`（學節點結構）→ `geek.graph.create` |
+| 刪除中樞極客版規則 | `geek.list`（確認 ruleId）→ `geek.delete` |
 
 ## 設備控制流程
 
@@ -85,7 +86,7 @@ agent_created: true
 3. **建立**：
    - 簡單每日定時規則用 `geek.create`（給 `name`、`at` 24 小時制、`actions`，動作是要寫入的設備屬性 `did`/`siid`/`piid`/`value`）。
    - 複雜規則（多觸發、條件、變數）用 `geek.graph.create`，先按 `geek.get` 的結構拼好 `graph`。id 必須是全新的英數字，工具會做嚴格 schema 校驗與 lint。
-4. **回讀確認**：寫入後用 `geek.list`／`geek.get` 回讀，確認規則存在、啟用狀態與內容正確。工具本身在 `setGraph` 後會做一次 readback 校驗，回執 `status: confirmed` 才算成功；若返回 `NOT_CONFIRMED`，先 `geek.get` 檢查，**不要重複寫入**。
+4. **回讀確認**：寫入後用 `geek.list`／`geek.get` 回讀，確認規則存在、啟用狀態與內容正確。刪除用 `geek.delete`（必填 `homeId`/`gatewayDid`/`ruleId`），工具先確認規則存在、呼叫 `/api/deleteGraph` 後再回讀確認已刪；網關會同時清理該規則的局部變量作用域。工具本身在 `setGraph` 後會做一次 readback 校驗，回執 `status: confirmed` 才算成功；若返回 `NOT_CONFIRMED`，先 `geek.get` 檢查，**不要重複寫入**。
 
 **與 App 自動化的區別**：App 自動化（`automation.create`）走米家雲端、用觸發卡與條件卡；極客版規則（`geek.*`）寫在中樞本地、用節點圖，能力更強但更複雜，修改前更要谨慎。
 

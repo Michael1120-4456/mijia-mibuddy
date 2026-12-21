@@ -21,6 +21,7 @@ export const geekSchemas = {
     actions: { type: 'array', minItems: 1, maxItems: 64, items: object({ did: id, siid: index, piid: index, value }) },
   }),
   'geek.graph.create': describe('Validate and create a new native Central Hub graph. Use a new alphanumeric id and name. Learn node shapes from geek.get.', { ...scope, graph: graphSchema }),
+  'geek.delete': describe('Delete a native rule from the Central Hub. Gateway also cleans up the rule-local variable scope. Verify the rule id with geek.get/list first.', { ...scope, ruleId }),
 };
 
 export function hubSocketUrl(url) {
@@ -192,6 +193,15 @@ export function createGeekTools(connector = connectHub) {
     'geek.get': run((_, ctx, { ruleId }) => readGraph(ctx.router, ruleId)),
     'geek.create': run(async (account, ctx, args) => saveGraph(account, ctx, await daily(account, ctx, args))),
     'geek.graph.create': run((account, ctx, { graph }) => saveGraph(account, ctx, graph)),
+    'geek.delete': run(async (_, ctx, { ruleId: targetId }) => {
+      checkRuleId(targetId);
+      const before = await rules(ctx.router);
+      if (!before.some(r => r.id === targetId)) throw Object.assign(new Error('Rule not found. Check geek.list first.'), { code: 'NOT_FOUND' });
+      await ctx.router.request('/api/deleteGraph', { id: targetId });
+      const after = await rules(ctx.router);
+      if (after.some(r => r.id === targetId)) throw Object.assign(new Error('Rule still present after delete; not confirmed.'), { code: 'NOT_CONFIRMED' });
+      return { ruleId: targetId, status: 'deleted', confirmed: true };
+    }),
   };
 }
 
