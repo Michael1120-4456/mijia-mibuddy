@@ -1,8 +1,15 @@
 # MiBuddy — 米家智能管家
 
+[![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-v2.2.0-brightgreen.svg)](https://github.com/Michael1120-4456/mijia-mibuddy/releases/tag/v2.2.0)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20.11-green.svg)](https://nodejs.org/)
+[![Agent Skills](https://img.shields.io/badge/Agent--Skills-compatible-purple.svg)](SKILL.md)
+
 > MiBuddy, My Rules.
 
 用自然語言管理米家設備：讀溫溼度、控設備、跑場景、建自動化，並可讀寫中樞的極客版規則（無感回家等高級自動化）。基於開源工具 [mivibe](https://github.com/zzx-mijia-app-cli)（GPL-3.0-or-later），**米家 App 掃碼授權**，憑據只存本機，不含賬號密碼、不含內網穿透。極客版規則經米家雲端取得中樞配對碼、加密直連你自己的中樞寫入，不需手動輸入登錄碼、不經第三方。
+
+> **English** — MiBuddy is an Agent Skill for natural-language Mi Home control: read sensors, operate devices, run scenes, create automations, and read/write Central Hub (Geek) rules. Built on the open-source `mivibe` CLI (GPL-3.0-or-later), authorized by a one-time QR scan in the Mi Home app; credentials stay only on your device, with no account password and no tunneling.
 
 ## 特性
 
@@ -20,7 +27,9 @@
 
 ## 安裝
 
-把下面這段話整段複製給你的 Agent（Claude Code / Cursor / Codex / Gemini CLI / WorkBuddy 等均可），地址已填好，直接複製即可：
+**直接下載技能包**：[mijia-mibuddy-skill.zip (v2.2.0)](https://github.com/Michael1120-4456/mijia-mibuddy/releases/download/v2.2.0/mijia-mibuddy-skill.zip) — 解壓到技能目錄即可。
+
+或把下面這段話整段複製給你的 Agent（Claude Code / Cursor / Codex / Gemini CLI / WorkBuddy 等均可），地址已填好，直接複製即可：
 
 ```
 請幫我從 GitHub 安裝一個技能（標準 Agent Skills 格式，米家智能管家 MiBuddy），倉庫地址：
